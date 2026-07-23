@@ -1,0 +1,14 @@
+# 収録終了を要求する。応答が返った時点で bag はクローズ済みで、
+# manifest / events.jsonl / topic_stats.json も書き出されている。
+# クライアントはこの応答を待ってから次のルートへ進む。
+
+bool completed           # ルートが正常完走したか。false は衝突・タイムアウト等での
+                         # 異常終了。manifest の tags に残り、studio 側で
+                         # 「異常終了ドライブを除外する」フィルタに使える
+string reason            # completed=false のときの理由 (空文字可)
+---
+bool success
+string message
+string drive_id
+uint64 message_count     # bag に記録された総メッセージ数
+float64 duration_sec     # 収録時間

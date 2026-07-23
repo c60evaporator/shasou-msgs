@@ -1,0 +1,16 @@
+# 収録開始を要求する。recorder がサービスサーバー、データ生成側
+# (CARLA ブリッジ等) がクライアント。応答が返った時点で bag は開いており、
+# 以降の publish は記録される。
+#
+# 送るのは「recorder が知り得ない情報」だけ。platform / vehicle / calib_id は
+# recorder の設定が持つのでここには含めない。
+
+string source            # "carla" / "real" 等。shasou-core の DataSource と同じ語彙
+string location          # nuScenes log.location になる。CARLA ではマップ名 (例 "Town12")
+string route_id          # 走行ルートの識別子。manifest の tags["route_id"] に入る
+string scenario          # シナリオ名。tags["scenario"] に入る。空文字可
+string weather           # 収録開始時点の天候。manifest.weather になる。空文字可
+---
+bool success
+string message           # 失敗理由 (成功時は空または補足情報)
+string drive_id          # 採番された drive_id (失敗時は空)
